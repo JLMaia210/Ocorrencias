@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1f4e79">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -551,7 +552,7 @@ async function renderMapa(sorted){
   if (!map || !box.contains(map.getContainer())){
     box.innerHTML = '<div id="mapel"></div>';
     map = L.map("mapel", {preferCanvas:true}).setView([39.6, -8], 6);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"© OpenStreetMap"}).addTo(map);
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {subdomains:"abcd", maxZoom:19, attribution:"© OpenStreetMap © CARTO"}).addTo(map);
     layer = L.layerGroup().addTo(map); fitNext = true;
   }
   layer.clearLayers();
